@@ -14,19 +14,20 @@ const dmMono = DM_Mono({
   weight: ["400", "500"],
 });
 
+const SITE_DESCRIPTION =
+  "Elangovan S – AI & Backend Engineer, B.Tech AI & DS at Sona College of Technology, Salem. Builds FastAPI, LangGraph and PyTorch systems.";
+
 export const metadata: Metadata = {
   metadataBase: new URL("https://elango-portfolio.vercel.app"),
   title: "Elangovan S | AI & Backend Engineer",
-  description:
-    "Elangovan S – AI & Backend Engineer from Salem, Tamil Nadu. B.Tech AI & Data Science at Sona College of Technology. Builds FastAPI backends, LangGraph multi-agent systems and PyTorch models.",
+  description: SITE_DESCRIPTION,
   alternates: {
     canonical: "/",
   },
-  authors: [{ name: "Elangovan S", url: "https://github.com/Elango001" }],
+  authors: [{ name: "Elangovan S", url: "https://elango-portfolio.vercel.app" }],
   openGraph: {
     title: "Elangovan S | AI & Backend Engineer",
-    description:
-      "Elangovan S – AI & Backend Engineer from Salem, Tamil Nadu. B.Tech AI & Data Science at Sona College of Technology. Builds FastAPI backends, LangGraph multi-agent systems and PyTorch models.",
+    description: SITE_DESCRIPTION,
     url: "https://elango-portfolio.vercel.app",
     siteName: "Elangovan S",
     locale: "en_US",
@@ -35,8 +36,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Elangovan S | AI & Backend Engineer",
-    description:
-      "Elangovan S – AI & Backend Engineer from Salem, Tamil Nadu. B.Tech AI & Data Science at Sona College of Technology. Builds FastAPI backends, LangGraph multi-agent systems and PyTorch models.",
+    description: SITE_DESCRIPTION,
   },
   icons: {
     icon: [
