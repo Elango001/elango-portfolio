@@ -147,7 +147,7 @@ export const resumeData: ResumeData = {
       description:
         "Autonomous dataset cleaning, analysis, visualization, and sandboxed code execution pipeline orchestrated via LangGraph with multi-provider LLM support.",
       seoDescription:
-        "Case study of a 5-stage LangGraph multi-agent data analysis pipeline built with FastAPI, React, sandboxed Python execution, and Gemini/GPT-4/Claude routing.",
+         "Multi-agent data analyst built with LangGraph and FastAPI: cleans datasets, runs stats, makes charts and executes code in a sandbox. By Elangovan S.",
       stack: ["FastAPI", "React", "LangGraph", "Python", "Gemini", "OpenAI", "Claude"],
       programmingLanguage: ["Python", "TypeScript", "JavaScript"],
       highlights: [
