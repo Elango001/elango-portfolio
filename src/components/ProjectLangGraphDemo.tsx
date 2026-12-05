@@ -88,7 +88,7 @@ export function ProjectLangGraphDemo() {
                 ? "bg-black/10 dark:bg-[#00FFC2]/15 border-neutral-900 dark:border-[#00FFC2] text-neutral-900 dark:text-[#00FFC2] shadow-xs font-bold"
                 : i < activeStep
                 ? "bg-emerald-500/10 border-emerald-600/30 text-emerald-800 dark:text-emerald-400"
-                : "bg-black/5 dark:bg-white/5 border-neutral-300/60 dark:border-neutral-800 text-neutral-500 dark:text-neutral-500"
+                : "bg-black/5 dark:bg-white/5 border-neutral-300/60 dark:border-neutral-800 text-neutral-700 dark:text-neutral-300"
             }`}
           >
             <div className="flex items-center justify-between text-[10px] font-bold">

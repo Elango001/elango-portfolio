@@ -1,17 +1,32 @@
 "use client";
 
 import React, { useState } from "react";
+import dynamic from "next/dynamic";
 import { Download, Copy, Check, Server, Cpu, Database, Activity, ArrowRight } from "lucide-react";
-import confetti from "canvas-confetti";
 import { resumeData } from "@/data/resume";
-import { HeroTesseract } from "./HeroTesseract";
+
+const HeroTesseract = dynamic(
+  () => import("./HeroTesseract").then((mod) => mod.HeroTesseract),
+  {
+    ssr: false,
+    loading: () => (
+      <div
+        role="img"
+        style={{ width: "100%", height: "340px" }}
+        className="w-full max-w-[420px] h-[320px] sm:h-[350px] flex items-center justify-center relative select-none bg-transparent"
+        aria-label="Interactive 4D Tesseract Animation"
+      />
+    ),
+  }
+);
 
 export function HeroSection() {
   const [copied, setCopied] = useState(false);
 
-  const handleCopyEmail = () => {
+  const handleCopyEmail = async () => {
     navigator.clipboard.writeText(resumeData.email);
     setCopied(true);
+    const confetti = (await import("canvas-confetti")).default;
     confetti({
       particleCount: 50,
       spread: 60,
@@ -121,6 +136,7 @@ export function HeroSection() {
         </div>
 
         {/* 4 Architecture Pillars in Perfectly Aligned Grid */}
+        <h2 className="sr-only">Core Architecture Pillars</h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-10 sm:mt-12 items-stretch">
           {architectureHighlights.map((arch) => {
             const Icon = arch.icon;

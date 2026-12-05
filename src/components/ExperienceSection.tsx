@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { Calendar, Building2 } from "lucide-react";
 import { resumeData } from "@/data/resume";

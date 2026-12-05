@@ -2,9 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import { Mail, MapPin, Copy, Check, Download, ExternalLink, Send } from "lucide-react";
-import confetti from "canvas-confetti";
 import { resumeData } from "@/data/resume";
 import { GithubIcon } from "./icons/GithubIcon";
+import { LinkedinIcon } from "./icons/LinkedinIcon";
 
 export function ContactFooter() {
   const [copied, setCopied] = useState(false);
@@ -14,9 +14,10 @@ export function ContactFooter() {
     setYear(new Date().getFullYear());
   }, []);
 
-  const handleCopyEmail = () => {
+  const handleCopyEmail = async () => {
     navigator.clipboard.writeText(resumeData.email);
     setCopied(true);
+    const confetti = (await import("canvas-confetti")).default;
     confetti({
       particleCount: 60,
       spread: 70,
@@ -110,10 +111,28 @@ export function ContactFooter() {
                     href={resumeData.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label="Profile on GitHub"
                     className="text-neutral-950 dark:text-[#00FFC2] font-bold hover:underline flex items-center gap-1"
                   >
                     <span>Profile</span>
-                    <ExternalLink className="w-3 h-3" />
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
+
+                <div className="flex items-center justify-between py-2.5 border-b border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200">
+                  <div className="flex items-center gap-2.5">
+                    <LinkedinIcon className="w-4 h-4 text-neutral-900 dark:text-[#00FFC2]" />
+                    <span>LinkedIn</span>
+                  </div>
+                  <a
+                    href={resumeData.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Connect on LinkedIn"
+                    className="text-neutral-950 dark:text-[#00FFC2] font-bold hover:underline flex items-center gap-1"
+                  >
+                    <span>Connect</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
                   </a>
                 </div>
 
@@ -145,6 +164,15 @@ export function ContactFooter() {
             </a>
             <span>•</span>
             <a
+              href={resumeData.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-neutral-950 dark:hover:text-[#00FFC2] transition-colors font-medium"
+            >
+              LinkedIn
+            </a>
+            <span>•</span>
+            <a
               href={`mailto:${resumeData.email}`}
               className="hover:text-neutral-950 dark:hover:text-[#00FFC2] transition-colors font-medium"
             >
@@ -160,7 +188,7 @@ export function ContactFooter() {
             </a>
           </div>
 
-          <div className="text-neutral-500 dark:text-neutral-500 text-[11px]">
+          <div className="text-neutral-600 dark:text-neutral-400 text-[11px]">
             © {year} Elangovan S. All rights reserved.
           </div>
         </div>

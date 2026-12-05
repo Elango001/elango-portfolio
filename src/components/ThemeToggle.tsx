@@ -90,18 +90,18 @@ export function ThemeToggle() {
         color: isDark ? "#00FFC2" : "#0A0A0A",
         borderColor: isDark ? "rgba(0, 255, 194, 0.30)" : "rgba(10, 10, 10, 0.15)",
       }}
-      aria-label="Toggle Theme"
+      aria-label={isDark ? "LIGHT — Switch to Light Theme" : "DARK — Switch to Dark Theme"}
       title={isDark ? "Switch to Warm Studio Light Theme" : "Switch to Carbon Dark Theme"}
     >
       {isDark ? (
         <>
-          <Sun className="w-3.5 h-3.5 text-[#00FFC2] group-hover:rotate-45 transition-transform duration-300" />
-          <span className="text-[11px] font-mono">LIGHT</span>
+          <Sun className="w-3.5 h-3.5 text-[#00FFC2] group-hover:rotate-45 transition-transform duration-300" aria-hidden="true" />
+          <span className="text-[11px] font-mono" aria-hidden="true">LIGHT</span>
         </>
       ) : (
         <>
-          <Moon className="w-3.5 h-3.5 text-[#0A0A0A] group-hover:-rotate-12 transition-transform duration-300" />
-          <span className="text-[11px] font-mono">DARK</span>
+          <Moon className="w-3.5 h-3.5 text-[#0A0A0A] group-hover:-rotate-12 transition-transform duration-300" aria-hidden="true" />
+          <span className="text-[11px] font-mono" aria-hidden="true">DARK</span>
         </>
       )}
     </button>

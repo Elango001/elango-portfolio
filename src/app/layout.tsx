@@ -15,30 +15,28 @@ const dmMono = DM_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://elango-portfolio.vercel.app"),
   title: "Elangovan S | AI & Backend Engineer",
   description:
-    "AI & Backend Engineer specializing in scalable FastAPI/Flask architectures, LangGraph multi-agent orchestration, and production PyTorch machine learning pipelines.",
-  keywords: [
-    "Elangovan S",
-    "AI Engineer",
-    "Backend Engineer",
-    "FastAPI",
-    "PyTorch",
-    "LangGraph",
-    "Flask",
-    "Three.js",
-    "System Design",
-    "Machine Learning",
-  ],
+    "Elangovan S – AI & Backend Engineer from Salem, Tamil Nadu. B.Tech AI & Data Science at Sona College of Technology. Builds FastAPI backends, LangGraph multi-agent systems and PyTorch models.",
+  alternates: {
+    canonical: "/",
+  },
   authors: [{ name: "Elangovan S", url: "https://github.com/Elango001" }],
   openGraph: {
     title: "Elangovan S | AI & Backend Engineer",
     description:
-      "Scalable backend architectures, autonomous multi-agent loops, and deep learning engineering.",
-    url: "https://github.com/Elango001",
-    siteName: "Elangovan S Portfolio",
+      "Elangovan S – AI & Backend Engineer from Salem, Tamil Nadu. B.Tech AI & Data Science at Sona College of Technology. Builds FastAPI backends, LangGraph multi-agent systems and PyTorch models.",
+    url: "https://elango-portfolio.vercel.app",
+    siteName: "Elangovan S",
     locale: "en_US",
-    type: "website",
+    type: "profile",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Elangovan S | AI & Backend Engineer",
+    description:
+      "Elangovan S – AI & Backend Engineer from Salem, Tamil Nadu. B.Tech AI & Data Science at Sona College of Technology. Builds FastAPI backends, LangGraph multi-agent systems and PyTorch models.",
   },
   icons: {
     icon: [
@@ -58,6 +56,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${dmSans.variable} ${dmMono.variable} h-full antialiased dark`}
       suppressHydrationWarning
     >

@@ -26,12 +26,20 @@ export function ProjectPolarDemo() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    let animationId: number;
+    let animationId = 0;
+    let frameTimerId: ReturnType<typeof setTimeout> | null = null;
+    let isDisposed = false;
+    let isVisible = true;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
     let time = 0;
 
-    const render = () => {
+    const render = (advance: boolean) => {
       const isDark = document.documentElement.classList.contains("dark");
-      time += 0.02;
+      if (advance) {
+        time += 0.032;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       const cx = canvas.width / 2;
@@ -72,7 +80,6 @@ export function ProjectPolarDemo() {
         const clusterRadius = maxRadius * 0.58;
 
         for (let p = 0; p < 8; p++) {
-          const pseudoRandom = Math.sin(idx * 99 + p * 13) * 0.5 + 0.5;
           const pseudoAngleOffset = (Math.cos(p * 27 + idx) * 0.18) + (Math.sin(time + p) * 0.03);
           const pseudoRadialOffset = (Math.sin(p * 41 + idx) * 0.15) + (Math.cos(time + idx) * 0.02);
 
@@ -105,13 +112,50 @@ export function ProjectPolarDemo() {
         ctx.arc(centroidX, centroidY, 5, 0, Math.PI * 2);
         ctx.stroke();
       });
-
-      animationId = requestAnimationFrame(render);
     };
 
-    render();
+    const scheduleNextFrame = () => {
+      if (isDisposed || !isVisible || document.hidden || prefersReducedMotion) {
+        return;
+      }
+      frameTimerId = setTimeout(() => {
+        if (!isDisposed && isVisible && !document.hidden) {
+          animationId = requestAnimationFrame(step);
+        }
+      }, 40);
+    };
 
-    return () => cancelAnimationFrame(animationId);
+    const step = () => {
+      if (isDisposed || !isVisible || document.hidden) return;
+      render(true);
+      scheduleNextFrame();
+    };
+
+    render(false);
+    if (!prefersReducedMotion) {
+      scheduleNextFrame();
+    }
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        const nextVisible = Boolean(entries[0]?.isIntersecting);
+        if (nextVisible && !isVisible) {
+          isVisible = true;
+          scheduleNextFrame();
+        } else {
+          isVisible = nextVisible;
+        }
+      },
+      { threshold: 0.05 }
+    );
+    visibilityObserver.observe(canvas);
+
+    return () => {
+      isDisposed = true;
+      cancelAnimationFrame(animationId);
+      if (frameTimerId !== null) clearTimeout(frameTimerId);
+      visibilityObserver.disconnect();
+    };
   }, [oodThreshold, highlightClass]);
 
   return (
@@ -133,6 +177,7 @@ export function ProjectPolarDemo() {
             ref={canvasRef}
             width={260}
             height={260}
+            aria-label="2D Polar Coordinate Embedding Scatter Plot"
             className="w-[230px] h-[230px] sm:w-[250px] sm:h-[250px] rounded-full bg-[#F6F1EA] dark:bg-[#0A0A0A] border border-neutral-300 dark:border-neutral-800 shadow-inner"
           />
         </div>
@@ -141,33 +186,35 @@ export function ProjectPolarDemo() {
         <div className="md:col-span-5 space-y-3">
           <div>
             <div className="flex items-center justify-between text-[10px] text-neutral-600 dark:text-neutral-400 mb-1.5 font-bold">
-              <span>OOD THRESHOLD:</span>
+              <label htmlFor="ood-threshold-slider">OOD THRESHOLD:</label>
               <span className="text-red-500 font-bold">{Math.round(oodThreshold * 100)}%</span>
             </div>
             <input
+              id="ood-threshold-slider"
               type="range"
               min="0.5"
               max="0.95"
               step="0.01"
               value={oodThreshold}
               onChange={(e) => setOodThreshold(parseFloat(e.target.value))}
+              aria-label="Out-of-distribution radial threshold"
               className="w-full accent-neutral-900 dark:accent-[#00FFC2] bg-neutral-300 dark:bg-neutral-800 h-1.5 rounded-full cursor-pointer"
             />
           </div>
 
           <div className="text-[10px] text-neutral-600 dark:text-neutral-400 space-y-1">
             <span className="font-bold text-neutral-900 dark:text-white block uppercase tracking-wider">CENTROIDS:</span>
-            <div className="grid grid-cols-2 gap-1 max-h-24 overflow-y-auto pr-1">
+            <div className="grid grid-cols-2 gap-1.5 max-h-28 overflow-y-auto pr-1">
               {classes.slice(0, 8).map((c, idx) => (
                 <button
                   key={c.name}
                   onClick={() =>
                     setHighlightClass(highlightClass === idx ? null : idx)
                   }
-                  className={`px-2 py-0.5 rounded-lg text-left truncate transition-colors cursor-pointer font-medium ${
+                  className={`px-2 py-1.5 min-h-[26px] rounded-lg text-left truncate transition-colors cursor-pointer font-medium ${
                     highlightClass === idx
                       ? "bg-black/10 dark:bg-[#00FFC2]/20 text-neutral-950 dark:text-[#00FFC2] font-bold"
-                      : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white"
+                      : "text-neutral-700 dark:text-neutral-300 hover:text-neutral-950 dark:hover:text-white"
                   }`}
                 >
                   <span

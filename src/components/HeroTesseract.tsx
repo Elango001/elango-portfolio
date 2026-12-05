@@ -24,7 +24,7 @@ export function HeroTesseract() {
       powerPreference: "high-performance",
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     container.appendChild(renderer.domElement);
 
     // --- 2. 4D Hypercube (Tesseract) Geometry Math ---
@@ -83,14 +83,11 @@ export function HeroTesseract() {
     const coreMesh = new THREE.Mesh(coreGeo, coreMaterial);
     tesseractGroup.add(coreMesh);
 
-    // 16 Vertex Node Spheres
-    const nodeGeo = new THREE.SphereGeometry(0.055, 12, 12);
-    const nodeMeshes: THREE.Mesh[] = [];
-    for (let i = 0; i < 16; i++) {
-      const mesh = new THREE.Mesh(nodeGeo, nodeMaterial);
-      tesseractGroup.add(mesh);
-      nodeMeshes.push(mesh);
-    }
+    // 16 Vertex Node Spheres batched into a single InstancedMesh draw call
+    const nodeGeo = new THREE.SphereGeometry(0.055, 10, 10);
+    const nodeInstancedMesh = new THREE.InstancedMesh(nodeGeo, nodeMaterial, 16);
+    tesseractGroup.add(nodeInstancedMesh);
+    const dummyMatrix = new THREE.Matrix4();
 
     // 32 Line Edges Buffer Geometry (32 edges * 2 points * 3 coords = 192 floats)
     const edgePositions = new Float32Array(edges.length * 2 * 3);
@@ -128,20 +125,25 @@ export function HeroTesseract() {
     let angleXW = 0;
     let angleYZ = 0;
     let angleXZ = 0;
-    let animFrameId: number;
+    let animFrameId = 0;
+    let frameTimerId: ReturnType<typeof setTimeout> | null = null;
+    let isDisposed = false;
+    let isVisible = true;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     const projected3D: THREE.Vector3[] = Array.from(
       { length: 16 },
       () => new THREE.Vector3()
     );
 
-    const animate = () => {
-      animFrameId = requestAnimationFrame(animate);
-
-      // Advance 4D rotation angles
-      angleXW += 0.012;
-      angleYZ += 0.009;
-      angleXZ += 0.006;
+    const renderFrame = (advanceAngles: boolean) => {
+      if (advanceAngles) {
+        angleXW += 0.018;
+        angleYZ += 0.013;
+        angleXZ += 0.009;
+      }
 
       const cosXW = Math.cos(angleXW);
       const sinXW = Math.sin(angleXW);
@@ -180,9 +182,11 @@ export function HeroTesseract() {
 
         projected3D[i].set(pX, pY, pZ);
 
-        // Update vertex sphere position
-        nodeMeshes[i].position.set(pX, pY, pZ);
+        // Update vertex instance matrix
+        dummyMatrix.makeTranslation(pX, pY, pZ);
+        nodeInstancedMesh.setMatrixAt(i, dummyMatrix);
       }
+      nodeInstancedMesh.instanceMatrix.needsUpdate = true;
 
       // Update 32 edge line positions
       const posArray = edgeGeometry.attributes.position.array as Float32Array;
@@ -202,8 +206,10 @@ export function HeroTesseract() {
       edgeGeometry.attributes.position.needsUpdate = true;
 
       // Pulse central core
-      coreMesh.rotation.x += 0.01;
-      coreMesh.rotation.y += 0.015;
+      if (advanceAngles) {
+        coreMesh.rotation.x += 0.015;
+        coreMesh.rotation.y += 0.022;
+      }
       const corePulse = 0.95 + Math.sin(angleXW * 2) * 0.12;
       coreMesh.scale.set(corePulse, corePulse, corePulse);
 
@@ -226,10 +232,58 @@ export function HeroTesseract() {
         coreMaterial.opacity = currentDark ? 0.18 : 0.12;
       }
 
+      const renderStart = performance.now();
       renderer.render(scene, camera);
+      return performance.now() - renderStart;
     };
 
-    animate();
+    const scheduleNextFrame = (lastFrameMs = 0) => {
+      if (isDisposed || !isVisible || document.hidden || prefersReducedMotion) {
+        return;
+      }
+      // Pause continuous background rotation if WebGL frame rendering itself blocks >80ms (e.g., software WebGL)
+      if (lastFrameMs > 80) {
+        return;
+      }
+      const delayMs = Math.max(45, lastFrameMs * 3);
+      frameTimerId = setTimeout(() => {
+        if (!isDisposed && isVisible && !document.hidden) {
+          animFrameId = requestAnimationFrame(animate);
+        }
+      }, delayMs);
+    };
+
+    const animate = () => {
+      if (isDisposed || !isVisible || document.hidden) return;
+      const frameMs = renderFrame(true);
+      scheduleNextFrame(frameMs);
+    };
+
+    const initialFrameMs = renderFrame(false);
+    if (!prefersReducedMotion) {
+      scheduleNextFrame(initialFrameMs);
+    }
+
+    const visibilityObserver = new IntersectionObserver(
+      (entries) => {
+        const nextVisible = Boolean(entries[0]?.isIntersecting);
+        if (nextVisible && !isVisible) {
+          isVisible = true;
+          scheduleNextFrame();
+        } else {
+          isVisible = nextVisible;
+        }
+      },
+      { threshold: 0.05 }
+    );
+    visibilityObserver.observe(container);
+
+    const handleVisibilityChange = () => {
+      if (!document.hidden && isVisible) {
+        scheduleNextFrame();
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
 
     // --- 6. Resize Handling with ResizeObserver ---
     const handleResize = () => {
@@ -250,11 +304,13 @@ export function HeroTesseract() {
 
     // --- 7. Cleanup ---
     return () => {
+      isDisposed = true;
       cancelAnimationFrame(animFrameId);
+      if (frameTimerId !== null) clearTimeout(frameTimerId);
+      visibilityObserver.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
       resizeObserver.disconnect();
       window.removeEventListener("resize", handleResize);
-      container.removeEventListener("mousemove", handleMouseMove);
-      container.removeEventListener("mouseleave", handleMouseLeave);
       renderer.dispose();
       edgeGeometry.dispose();
       edgeMaterial.dispose();
@@ -271,6 +327,7 @@ export function HeroTesseract() {
   return (
     <div
       ref={containerRef}
+      role="img"
       style={{ width: "100%", height: "340px" }}
       className="w-full max-w-[420px] h-[320px] sm:h-[350px] flex items-center justify-center relative select-none bg-transparent cursor-grab active:cursor-grabbing"
       aria-label="Interactive 4D Tesseract Animation"

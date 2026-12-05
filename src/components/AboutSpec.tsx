@@ -1,5 +1,3 @@
-"use client";
-
 import React from "react";
 import { Server, Cpu, CheckCircle2 } from "lucide-react";
 

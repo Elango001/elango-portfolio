@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { resumeData } from "@/data/resume";
 import { GithubIcon } from "./icons/GithubIcon";
 import { ProjectLangGraphDemo } from "./ProjectLangGraphDemo";
 import { ProjectPolarDemo } from "./ProjectPolarDemo";
-import { ProjectVRMDemo } from "./ProjectVRMDemo";
+import { ProjectVRMDemoLazy } from "./ProjectVRMDemoLazy";
 
 export function ProjectsSection() {
   const [selectedFilter, setSelectedFilter] = useState<string>("All");
@@ -79,7 +80,12 @@ export function ProjectsSection() {
 
                     {/* Title */}
                     <h3 className="text-2xl sm:text-3xl font-black text-neutral-900 dark:text-white tracking-tight">
-                      {project.title}
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="hover:text-[#00634B] dark:hover:text-[#00FFC2] transition-colors"
+                      >
+                        {project.title}
+                      </Link>
                     </h3>
 
                     {/* Description */}
@@ -112,13 +118,21 @@ export function ProjectsSection() {
                       ))}
                     </div>
 
-                    {/* GitHub Link Button */}
-                    <div className="flex items-center gap-3 pt-2">
+                    {/* Action Links */}
+                    <div className="flex flex-wrap items-center gap-3 pt-2">
+                      <Link
+                        href={`/projects/${project.slug}`}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white dark:bg-[#00FFC2] dark:hover:bg-[#20E7B7] dark:text-neutral-950 font-bold text-xs uppercase tracking-wider shadow-sm transition-all transform hover:-translate-y-0.5"
+                      >
+                        <span>Case Study</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </Link>
+
                       <a
                         href={project.repoUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-neutral-900 hover:bg-black text-white dark:bg-[#00FFC2] dark:hover:bg-[#20E7B7] dark:text-neutral-950 font-bold text-xs uppercase tracking-wider shadow-sm transition-all transform hover:-translate-y-0.5 cursor-pointer"
+                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-black/5 hover:bg-black/10 dark:bg-white/10 dark:hover:bg-white/15 text-neutral-900 dark:text-white font-semibold text-xs uppercase tracking-wider border border-neutral-300 dark:border-neutral-800 transition-all transform hover:-translate-y-0.5 cursor-pointer"
                       >
                         <GithubIcon className="w-4 h-4" />
                         <span>View Repository</span>
@@ -134,9 +148,9 @@ export function ProjectsSection() {
 
                 {/* Right Column: Live Interactive Demo */}
                 <div className="lg:col-span-6">
-                  {project.title.includes("Multi-Agent") && <ProjectLangGraphDemo />}
-                  {project.title.includes("Polar") && <ProjectPolarDemo />}
-                  {project.title.includes("Avatar") && <ProjectVRMDemo />}
+                  {project.slug === "data-analyst-agent" && <ProjectLangGraphDemo />}
+                  {project.slug === "polar-embedding-classifier" && <ProjectPolarDemo />}
+                  {project.slug === "vrm-avatar-animation" && <ProjectVRMDemoLazy />}
                 </div>
               </div>
             </div>

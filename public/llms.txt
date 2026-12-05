@@ -1,0 +1,20 @@
+# Elangovan S
+
+> AI & Backend Engineer building FastAPI and Flask APIs, LangGraph multi-agent systems, and PyTorch models.
+
+Elangovan S is an AI and backend engineer from Salem, Tamil Nadu, India, currently pursuing a B.Tech in Artificial Intelligence and Data Science at Sona College of Technology (graduating in 2027). He has interned as a Machine Learning Engineer at Infosys Springboard (building Algerian Forest Fire FWI regression pipelines with 0.98 R²) and as a Backend Developer at Platfware (architecting Flask REST APIs with MySQL and MongoDB), and is open to AI/ML and backend engineering roles.
+
+## Key Pages
+
+- [Homepage](https://elango-portfolio.vercel.app): Portfolio overview covering architecture benchmarks, internships, technical stack, featured projects, and FAQs.
+- [Multi-Agent Data Analysis System](https://elango-portfolio.vercel.app/projects/data-analyst-agent): Stateful 5-stage LangGraph workflow with FastAPI, React, sandboxed Python execution, and multi-LLM routing (Gemini, GPT-4, Claude).
+- [Explainable Polar Coordinate Classifier](https://elango-portfolio.vercel.app/projects/polar-embedding-classifier): Custom PyTorch classifier mapping embeddings to 2D polar coordinates (r, θ) with 91% CIFAR-10 accuracy and radial OOD detection.
+- [Human Motion to VRM Avatar Animation](https://elango-portfolio.vercel.app/projects/vrm-avatar-animation): Browser-based 25 FPS 3D VRM character animation system combining 33 MediaPipe landmarks, Kalidokit IK, and Three.js WebGL.
+- [Resume PDF](https://elango-portfolio.vercel.app/Elangovan-S-Resume.pdf): Downloadable engineering resume for Elangovan S.
+
+## Contact
+
+- Email: [elangos195@gmail.com](mailto:elangos195@gmail.com)
+- GitHub: [https://github.com/Elango001](https://github.com/Elango001)
+- LinkedIn: [https://www.linkedin.com/in/LINKEDIN_URL_PLACEHOLDER](https://www.linkedin.com/in/LINKEDIN_URL_PLACEHOLDER)
+- Portfolio: [https://elango-portfolio.vercel.app](https://elango-portfolio.vercel.app)

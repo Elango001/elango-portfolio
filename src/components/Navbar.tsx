@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { Download, Menu, X } from "lucide-react";
 import { resumeData } from "@/data/resume";
 import { GithubIcon } from "./icons/GithubIcon";
+import { LinkedinIcon } from "./icons/LinkedinIcon";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Navbar() {
@@ -19,12 +20,12 @@ export function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Overview", href: "#overview" },
-    { name: "Architecture", href: "#architecture" },
-    { name: "Projects", href: "#projects" },
-    { name: "Experience", href: "#experience" },
-    { name: "Stack", href: "#stack" },
-    { name: "Contact", href: "#contact" },
+    { name: "Overview", href: "/#overview" },
+    { name: "Benchmarks", href: "/#architecture" },
+    { name: "Projects", href: "/#projects" },
+    { name: "Experience", href: "/#experience" },
+    { name: "Stack", href: "/#stack" },
+    { name: "Contact", href: "/#contact" },
   ];
 
   return (
@@ -50,7 +51,7 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Right: Theme Toggle, GitHub, Resume PDF */}
+          {/* Right: Theme Toggle, GitHub, LinkedIn, Resume PDF */}
           <div className="hidden sm:flex items-center gap-2.5 ml-auto">
             <ThemeToggle />
 
@@ -60,8 +61,20 @@ export function Navbar() {
               rel="noopener noreferrer"
               className="p-2 rounded-full bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-[#00FFC2]/20 text-neutral-800 dark:text-neutral-200 hover:text-black dark:hover:text-[#00FFC2] border border-neutral-300/50 dark:border-neutral-800 transition-all hover:scale-105"
               title="GitHub Profile"
+              aria-label="GitHub Profile"
             >
               <GithubIcon className="w-4 h-4" />
+            </a>
+
+            <a
+              href={resumeData.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-2 rounded-full bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-[#00FFC2]/20 text-neutral-800 dark:text-neutral-200 hover:text-black dark:hover:text-[#00FFC2] border border-neutral-300/50 dark:border-neutral-800 transition-all hover:scale-105"
+              title="LinkedIn Profile"
+              aria-label="LinkedIn Profile"
+            >
+              <LinkedinIcon className="w-4 h-4" />
             </a>
 
             <a
@@ -109,14 +122,28 @@ export function Navbar() {
                 <Download className="w-4 h-4" />
                 RESUME PDF
               </a>
-              <a
-                href={resumeData.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2 rounded-full bg-black/5 dark:bg-white/10 text-neutral-800 dark:text-[#00FFC2]"
-              >
-                <GithubIcon className="w-4 h-4" />
-              </a>
+              <div className="flex items-center gap-2">
+                <a
+                  href={resumeData.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub Profile"
+                  title="GitHub Profile"
+                  className="p-2 rounded-full bg-black/5 dark:bg-white/10 text-neutral-800 dark:text-[#00FFC2]"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href={resumeData.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn Profile"
+                  title="LinkedIn Profile"
+                  className="p-2 rounded-full bg-black/5 dark:bg-white/10 text-neutral-800 dark:text-[#00FFC2]"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
+                </a>
+              </div>
             </div>
           </div>
         )}
