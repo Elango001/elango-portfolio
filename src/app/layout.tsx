@@ -46,6 +46,10 @@ export const metadata: Metadata = {
     shortcut: "/favicon.svg",
     apple: "/favicon.svg",
   },
+  verification: {
+        google: "5QokhEs1vI5V92NM7B1fAL4o8L7g2-zjjALaBOcpEGk",
+      },
+
 };
 
 export default function RootLayout({
